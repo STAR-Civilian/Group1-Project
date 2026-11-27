@@ -8,6 +8,7 @@ import StarPage from './pages/StarPage'
 import Dashboard from './pages/Dashboard'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
+import About from './pages/About'
 
 // Logged in? Skip the login page and go straight to the dashboard.
 function Landing() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/star" element={<StarPage />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/about" element={<About />} />
       </Routes>
       <AppFooter />
     </BrowserRouter>
