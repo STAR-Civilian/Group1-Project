@@ -398,12 +398,12 @@ export default function CredentialsSection() {
           </div>
 
           <div className="field">
-            <label htmlFor="cred-desc">Description</label>
+            <label htmlFor="cred-desc">Description and skills gained</label>
             <textarea
               id="cred-desc"
               name="description"
               rows={3}
-              placeholder="What it covered, or why it matters"
+              placeholder="What it covered, and any skills you gained (for example data analysis or project management)"
               value={form.description}
               onChange={onChange}
             />
