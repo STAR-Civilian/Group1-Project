@@ -14,12 +14,12 @@ const STEPS = [
     text: "Your military and civilian jobs, plus education, training, and certifications.",
   },
   {
-    title: "Target jobs",
+    title: "Target careers",
     text: "Civilian jobs that match your military job, from a U.S. government occupation database called O*NET. You choose the ones you want.",
   },
   {
     title: "Resume",
-    text: "The app writes a resume for a target job from what you entered. You can edit it.",
+    text: "The app writes a resume for a target career from what you entered. You can edit it.",
   },
   {
     title: "STAR answers",
@@ -34,7 +34,7 @@ const AI_QUESTIONS = [
   },
   {
     q: "What does the AI see, and what does it never see?",
-    a: "It sees your target job, your jobs and what you did in them, your education and certifications, and anything you type into the boxes that say they go to the AI. It never receives your name, phone number, email, address, or profile links. We add your contact details to the resume ourselves, after the AI is done.",
+    a: "It sees your target career, your jobs and what you did in them, your education and certifications, and anything you type into the boxes that say they go to the AI. It never receives your name, phone number, email, address, or profile links. We add your contact details to the resume ourselves, after the AI is done.",
   },
   {
     q: "What should I never type into the boxes?",
@@ -65,16 +65,17 @@ export default function About() {
           <h1>About STAR Civilian</h1>
         </div>
 
-        <section aria-labelledby="what-h">
+                <section aria-labelledby="what-h">
           <h2 id="what-h">What is STAR Civilian?</h2>
           <p>
-            STAR Civilian helps military veterans move into civilian jobs. You enter your
-            military job and your experience, choose civilian jobs you are interested in, and
-            the app helps you write a tailored resume and practice interview answers. STAR
-            stands for Situation, Task, Action, Result, a common way to answer interview
-            questions.
+            STAR Civilian is a web app that helps military veterans turn their experience into a
+            civilian resume and interview answers. You enter your military job and your experience,
+            choose the civilian careers you are interested in, and the app uses AI to write a resume
+            tailored to each one, using only what you entered. It also gives you example interview
+            answers and a neutral comparison of how your experience fits a job. STAR stands for
+            Situation, Task, Action, Result, a common way to answer interview questions.
           </p>
-            <p>
+          <p>
             <strong>Is this an official VA or military site?</strong> No. STAR Civilian is an
             independent capstone project developed by four women veterans. It is not affiliated
             with or endorsed by the U.S. Department of Veterans Affairs or the Department of
@@ -88,7 +89,7 @@ export default function About() {
             Military experience is hard to explain to a civilian hiring manager. Job codes,
             ranks, and acronyms do not mean much outside the service, and many veterans do not
             realize how much of what they did applies to civilian work. STAR Civilian
-            translates your experience into civilian language, shows which jobs it connects to,
+            translates your experience into civilian language, shows which careers it connects to,
             and helps you prepare to talk about it.
           </p>
         </section>
@@ -102,6 +103,84 @@ export default function About() {
               </li>
             ))}
           </ol>
+        </section>
+                <section aria-labelledby="tips-h">
+          <h2 id="tips-h">Tips for getting the best results</h2>
+
+          <h3>Using STAR Civilian</h3>
+          <ul className="about-steps">
+            <li>
+              <strong>Write more than you think you need.</strong> Add as much detail as you can to each
+              position, in your own words. Rambling is fine. The AI turns it into resume language.
+            </li>
+            <li>
+              <strong>Include things that don't seem important.</strong> Training someone, covering a
+              shift, fixing a process, or running a small project can matter to a civilian employer
+              even if it was just part of the job.
+            </li>
+            <li>
+              <strong>Split your military career into separate positions.</strong> If your
+              responsibilities or level changed, add each one as its own position. An E-2 medic and an
+              E-7 NCOIC do very different work. Separate entries show how you grew and keep each
+              accomplishment with the role where it happened.
+            </li>
+            <li>
+              <strong>The AI only uses what you wrote.</strong> It is told not to invent anything, but
+              read every line and check the dates, numbers, and job titles against your own records.
+            </li>
+            <li>
+              <strong>Use the comparison to find gaps.</strong> It shows where your experience matches a
+              job and where it may not. If it points to something you have done but did not write down,
+              add it to that position and create a new resume.
+            </li>
+            <li>
+              <strong>Run Update Comparison after adding experience.</strong> New details will not show
+              up until you run it again.
+            </li>
+            <li>
+              <strong>Use My Words.</strong> It rewrites your own interview answer into a clear STAR
+              structure.
+            </li>
+            <li>
+              <strong>STAR answers are examples.</strong> They are pulled from your resume to show how
+              you could answer a question. In a real interview, use your own stories and your own words.
+            </li>
+            <li>
+              <strong>Read real job postings for the job you want.</strong> If a posting asks for
+              something you have done, add it to your experience, or write it in "Anything else to
+              include" when you generate your resume. Describe what you did in your own words. 
+            </li>
+            <li>
+              <strong>Want more detail on a job?</strong> STAR Civilian gets its career information from
+              O*NET, a free career database sponsored by the U.S. Department of Labor. For more detail,
+              including career outlook, visit{" "}
+              <a href="https://www.onetonline.org" target="_blank" rel="noopener noreferrer">O*NET OnLine</a>.
+            </li>
+          </ul>
+
+          <h3>General Resume tips</h3>
+          <ul className="about-steps">
+            <li>Use numbers where you can: team size, budget, time saved.</li>
+            <li>Usually include the last 10 to 15 years. Older experience can be one short line.</li>
+            <li>Take your time. No one knows your experience like you do. Building a
+              strong resume is a marathon, not a sprint, and the effort you put in now pays off in
+              every application you send later.
+            </li>
+             <li>
+              Ask a veteran who has made a similar move, or someone who works in the field, to read
+              your resume.
+            </li>
+          </ul>
+
+          <h3>General Interview tips</h3>
+          <ul className="about-steps">
+            <li>Prepare five or six stories you can adapt to different questions.</li>
+            <li>Say what you did, not just what the team did.</li>
+            <li>Research the company, and prepare two or three questions to ask them.</li>
+            <li>Practice out loud, and time yourself.</li>
+            <li>Send a short thank-you afterward.</li>
+
+          </ul>
         </section>
 
         <section aria-labelledby="ai-h">
