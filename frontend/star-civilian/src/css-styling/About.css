@@ -1,0 +1,11 @@
+/* About page (new file; nothing here changes other pages) */
+.about section { margin: 0 0 2rem; }
+.about h2 { margin: 0 0 0.75rem; }
+.about p,
+.about li { line-height: 1.6; }
+.about-steps { padding-left: 1.25rem; }
+.about-steps li { margin: 0 0 0.5rem; }
+.about-q { border-top: 1px solid #e5e7eb; padding: 0.75rem 0; }
+.about-q:last-of-type { border-bottom: 1px solid #e5e7eb; }
+.about-q summary { cursor: pointer; font-weight: 500; }
+.about-q p { margin: 0.5rem 0 0; }

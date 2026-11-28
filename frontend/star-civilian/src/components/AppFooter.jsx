@@ -1,6 +1,7 @@
 // src/components/AppFooter.jsx
 // Disclaimer footer. Rendered once in App.jsx so it shows on every page.
 import "../css-styling/AppFooter.css";
+import { Link } from "react-router-dom";
 
 export default function AppFooter() {
   return (
@@ -14,6 +15,11 @@ export default function AppFooter() {
         Includes information from O*NET Web Services. O*NET® is a trademark of
         USDOL/ETA.
       </p>
+        <p>
+        <Link to="/about">How STAR Civilian works</Link>
+      </p>
     </footer>
   );
 }
+
+    

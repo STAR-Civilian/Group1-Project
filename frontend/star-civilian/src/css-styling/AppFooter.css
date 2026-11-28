@@ -17,3 +17,5 @@
 .app-footer p + p {
   margin-top: 4px;
 }
+
+.app-footer a { color: inherit; text-decoration: underline; }

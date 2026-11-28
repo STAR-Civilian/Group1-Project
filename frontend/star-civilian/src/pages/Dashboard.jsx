@@ -123,7 +123,10 @@ export default function Dashboard() {
       <main className="exp-main">
         <div className="exp-head">
           <h1>Hi, {firstName}</h1>
-          <p className="muted">Here's where you are and what to do next.</p>
+                    <p className="muted">
+            Here's where you are and what to do next.{" "}
+            <Link to="/about">How STAR Civilian works</Link>
+          </p>
         </div>
 
         {!data ? (

@@ -189,6 +189,7 @@ export default function AuthPage({ initialMode = "login" }) {
                                     Create an account
                                 </button>
                             </span>
+                            <Link to="/about">What is STAR Civilian?</Link>
                         </div>
                     </form>
                 ) : (
@@ -241,6 +242,9 @@ export default function AuthPage({ initialMode = "login" }) {
                             <button type="button" className="link-btn" onClick={() => switchMode("login")}>
                                 Sign in
                             </button>
+                        </p>
+                                                <p className="auth-links">
+                            <Link to="/about">What is STAR Civilian?</Link>
                         </p>
                     </form>
                 )}
