@@ -368,7 +368,7 @@ export default function TargetJobs() {
 
       <main className="exp-main">
                          <div className="exp-head">
-          <h1>Target Jobs</h1>
+          <h1>Target Careers</h1>
           <p className="tj-lead">
             {!loadingMil && milJob && milJob.mos_code && (
               <>
@@ -376,13 +376,13 @@ export default function TargetJobs() {
                 <strong>{milJob.mos_code}</strong>, is <strong>{serviceTitle}</strong>.{" "}
               </>
             )}
-            Much of what you did carries over to civilian work, often to jobs you wouldn't expect.
+            Much of what you did carries over to civilian work, often to careers you wouldn't expect.
           </p>
           <p className="muted tj-intro">
-            <strong className="tj-key">Match your military work.</strong> We show civilian jobs
+            <strong className="tj-key">Match your military work.</strong> We show civilian careers
             that line up with what you did.
             <br />
-            <strong className="tj-key">Try something new.</strong> Search any job to see how your
+            <strong className="tj-key">Try something new.</strong> Search any career to see how your
             experience carries over.
           </p>
           <p className="muted tj-intro">
@@ -401,15 +401,15 @@ export default function TargetJobs() {
         {/* ---------- picked target jobs ---------- */}
         <section className="tj-targets" aria-labelledby="targets-h">
           <div className="tj-targets-head">
-            <h2 id="targets-h">Your Target Jobs ({targets.length})</h2>
+            <h2 id="targets-h">Your Target Careers ({targets.length})</h2>
             <button type="button" className="btn btn-outline btn-sm" onClick={openModal}>
-              + Add Target Jobs
+              + Add Target Careers
             </button>
           </div>
           {loadingTargets ? (
-            <p className="muted">Loading your target jobs…</p>
+            <p className="muted">Loading your target careers…</p>
           ) : targets.length === 0 ? (
-            <div className="exp-empty">No target jobs yet. Use “Add target jobs” to find some.</div>
+            <div className="exp-empty">No target careers yet. Use “Add target careers” to find some.</div>
           ) : (
             <ul className="tj-target-list">
               {targets.map((t) => {
@@ -512,7 +512,7 @@ export default function TargetJobs() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="tj-modal__head">
-              <h2 id="tj-modal-h">Add Target Jobs</h2>
+              <h2 id="tj-modal-h">Add Target Careers</h2>
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
@@ -542,7 +542,7 @@ export default function TargetJobs() {
                 className={`btn btn-sm ${tab === "search" ? "btn-primary" : "btn-outline"}`}
                 onClick={() => setTab("search")}
               >
-                Search any job
+                Search any career
               </button>
             </div>
 
@@ -552,7 +552,7 @@ export default function TargetJobs() {
                   <h3 id="matches-h">Civilian jobs that match {milJob.mos_code}</h3>
                   {matchStatus === "loading" && <p className="muted">Finding matches…</p>}
                   {matchStatus === "done" && matches.length === 0 && (
-                    <div className="exp-empty">No matches found for this code. Try “Search any job”.</div>
+                    <div className="exp-empty">No matches found for this code. Try “Search any career”.</div>
                   )}
                   {matches.length > 0 && (
                     <ul className="tj-rows">
@@ -574,7 +574,7 @@ export default function TargetJobs() {
 
               {(tab === "search" || !milJob) && (
                 <section aria-labelledby="search-h">
-                  <h3 id="search-h">Search any job</h3>
+                  <h3 id="search-h">Search any career</h3>
                   <form className="tj-search" role="search" onSubmit={handleSearch}>
                     <div className="field">
                       <label htmlFor="tj-q">Job title or keyword</label>

@@ -393,7 +393,7 @@ export default function ResumePage() {
     const target = targets.find((t) => t.code === jobChoice);
     const title = target ? target.title : customTitle.trim();
     if (!title) {
-      setError("Choose a target job or type a job title.");
+      setError("Choose a target career or type a job title.");
       return;
     }
     if (positions.length && posIds.length === 0) {
@@ -510,7 +510,7 @@ export default function ResumePage() {
           <div className="exp-head">
             <h1>Your Resume</h1>
             <p className="muted">
-              One resume for each target job. Edit anything you want. Your name and contact info
+              One resume for each target career. Edit anything you want. Your name and contact info
               come from your <Link to="/dashboard">profile</Link>.
             </p>
           </div>
@@ -539,7 +539,7 @@ export default function ResumePage() {
 
         {!loading && resumes.length === 0 && (
           <div className="exp-empty exp-empty--action">
-            <p>You don't have a resume yet. Create one for a target job.</p>
+            <p>You don't have a resume yet. Create one for a target career.</p>
             <button type="button" className="btn btn-primary" onClick={openModal}>
               Generate Your First Resume
             </button>
@@ -751,7 +751,7 @@ export default function ResumePage() {
                 {error && <p className="form-error" role="alert">{error}</p>}
 
                 <div className="field">
-                  <label htmlFor="rs-job">Target job</label>
+                  <label htmlFor="rs-job">Target career</label>
                   <select
                     id="rs-job"
                     autoFocus
@@ -779,7 +779,7 @@ export default function ResumePage() {
                 )}
                 {targets.length === 0 && (
                   <p className="muted rs-hint">
-                    Tip: pick jobs on <Link to="/jobs">Target jobs</Link> to choose them here.
+                    Tip: pick careers on <Link to="/jobs">Target careers</Link> to choose them here.
                   </p>
                 )}
 

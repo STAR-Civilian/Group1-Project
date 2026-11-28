@@ -91,11 +91,11 @@ export default function Dashboard() {
         cta: "Add experience",
       },
       {
-        title: "Target jobs",
+        title: "Target careers",
         done: data.targets.length > 0,
-        detail: plural(data.targets.length, "job") + " picked",
+        detail: plural(data.targets.length, "career") + " picked",
         to: "/jobs",
-        cta: "Pick target jobs",
+        cta: "Pick target careers",
       },
       {
         title: "Resume",
