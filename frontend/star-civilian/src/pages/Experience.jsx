@@ -490,10 +490,15 @@ export default function Experience() {
             id="duties"
             label="Duties and skills"
             rows={4}
-            placeholder="What you were responsible for, plus skills and tools you used (for example budgeting, Scrum, or staff scheduling)"
+            placeholder="Write it the way you'd tell a friend: what you were responsible for, who you worked with, what tools and skills you used, and anything you're proud of"
             value={form.duties}
             onChange={onChange}
           />
+    <p className="muted">
+            Rambling is fine. Don't worry about bullets, polish, or military terms. The more
+            detail you give, the more the AI has to work with.
+          </p>
+               
           <TextArea
             id="achievements"
             label="Achievements"
@@ -502,6 +507,7 @@ export default function Experience() {
             value={form.achievements}
             onChange={onChange}
           />
+           
                     <p className="muted">
             Don't enter personal or confidential information, such as phone numbers, addresses,
             ID numbers, or classified or controlled military information. What you type here is
