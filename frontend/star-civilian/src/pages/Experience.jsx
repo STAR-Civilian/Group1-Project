@@ -486,11 +486,11 @@ export default function Experience() {
               : "I currently work here"}
           </label>
 
-          <TextArea
+            <TextArea
             id="duties"
-            label="Duties"
+            label="Duties and skills"
             rows={4}
-            placeholder="What you were responsible for"
+            placeholder="What you were responsible for, plus skills and tools you used (for example budgeting, Scrum, or staff scheduling)"
             value={form.duties}
             onChange={onChange}
           />
