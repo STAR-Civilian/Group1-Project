@@ -481,7 +481,7 @@ export default function TargetJobs() {
                   )}
                   {hasSaved && isOpen && !isLoading && (
                     <p className="tj-refresh-hint">
-                      <strong>Added new experience?</strong> Use “Refresh my fit” to update this.
+                      <strong>Added new experience?</strong> Use “Update Comparison” to update this.
                     </p>
                   )}
                 </li>
