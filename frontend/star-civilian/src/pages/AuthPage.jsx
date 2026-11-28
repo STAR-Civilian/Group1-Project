@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import logo from "../assets/star-logo.svg";
 import "../css-styling/AuthPage.css";
+import MilitaryJobCodeField from "../components/MilitaryJobCodeField";
 
 // Backend base URL comes from vite-project/.env (VITE_API_URL=http://localhost:8000)
 const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -28,6 +29,7 @@ const EMPTY_SIGNUP = {
     phone: "",
     city: "",
     state: "",
+    job_code_or_title: "",
     password: "",
 };
 
@@ -156,10 +158,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     </ul>
                 </div>
 
-                <p className="auth-footnote">
-                    STAR stands for Situation, Task, Action, Result: the way interviewers
-                    expect you to tell a story.
-                </p>
+               
             </section>
 
             {/* Right: form card */}
@@ -222,13 +221,19 @@ export default function AuthPage({ initialMode = "login" }) {
                         <div className="field">
                             <label htmlFor="su-branch">Branch</label>
                             <select id="su-branch" name="branch" value={signup.branch}
-                                onChange={onSignupChange}>
+                                onChange={onSignupChange} required>
                                 <option value="">Select branch</option>
                                 {BRANCHES.map((b) => (
                                     <option key={b.value} value={b.value}>{b.label}</option>
                                 ))}
                             </select>
                         </div>
+                                                <MilitaryJobCodeField
+                            id="su-job-code"
+                            value={signup.job_code_or_title}
+                            onChange={onSignupChange}
+                            branch={signup.branch}
+                        />
 
                         <Field id="su-password" label="Password" name="password" type="password"
                             value={signup.password} onChange={onSignupChange} required />
