@@ -14,12 +14,12 @@ const STEPS = [
     text: "Your military and civilian jobs, plus education, training, and certifications.",
   },
   {
-    title: "Target jobs",
+    title: "Target careers",
     text: "Civilian jobs that match your military job, from a U.S. government occupation database called O*NET. You choose the ones you want.",
   },
   {
     title: "Resume",
-    text: "The app writes a resume for a target job from what you entered. You can edit it.",
+    text: "The app writes a resume for a target career from what you entered. You can edit it.",
   },
   {
     title: "STAR answers",
