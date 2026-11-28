@@ -8,7 +8,7 @@ import "../css-styling/AppHeader.css";
 const LINKS = [
   { to: "/dashboard", label: "Dashboard" },
   { to: "/experience", label: "Experience" },
-  { to: "/jobs", label: "Target Jobs" },
+  { to: "/jobs", label: "Target Careers" },
   { to: "/resume", label: "Resume" },
   { to: "/star", label: "STAR Answers" },
 ];

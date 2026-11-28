@@ -13,14 +13,14 @@ const STEPS = [
   },
   {
     step: "Step 2",
-    title: "Pick your target jobs",
-    text: "See civilian jobs from O*NET that match your military job, and save the ones you want.",
+    title: "Pick your target careers",
+    text: "See civilian careers from O*NET that match your military job, and save the ones you want.",
     to: "/jobs",
   },
   {
     step: "Step 3",
     title: "Generate your resume",
-    text: "Get a civilian resume written for one of your target jobs, then edit it however you like.",
+    text: "Get a civilian resume written for one of your target careers, then edit it however you like.",
     to: "/resume",
   },
   {
@@ -69,7 +69,7 @@ export default function HomePage() {
             <h1>Turn your military experience into a civilian career.</h1>
             <p className="muted">
               Enter your military job (MOS), other work experience, and education/training. 
-              Then, select the civilian job you're targeting and generate your new resume 
+              Then, select the civilian career you're targeting and generate your new resume 
               and STAR interview answers written for civilian hiring managers.
             </p>
             <div className="home-hero__actions">

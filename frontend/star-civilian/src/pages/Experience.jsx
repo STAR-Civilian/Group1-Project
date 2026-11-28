@@ -333,7 +333,7 @@ export default function Experience() {
         {positions.length > 0 && (
           <div className="exp-next-step">
             <Link to="/jobs" className="btn btn-primary">
-              Next: Target Jobs
+              Next: Target Careers
             </Link>
           </div>
         )}
