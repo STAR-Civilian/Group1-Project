@@ -34,7 +34,7 @@ const AI_QUESTIONS = [
   },
   {
     q: "What does the AI see, and what does it never see?",
-    a: "It sees your target job, your jobs and what you did in them, your education and certifications, and anything you type into the boxes that say they go to the AI. It never receives your name, phone number, email, address, or profile links. We add your contact details to the resume ourselves, after the AI is done.",
+    a: "It sees your target career, your jobs and what you did in them, your education and certifications, and anything you type into the boxes that say they go to the AI. It never receives your name, phone number, email, address, or profile links. We add your contact details to the resume ourselves, after the AI is done.",
   },
   {
     q: "What should I never type into the boxes?",
@@ -70,7 +70,7 @@ export default function About() {
           <p>
             STAR Civilian is a web app that helps military veterans turn their experience into a
             civilian resume and interview answers. You enter your military job and your experience,
-            choose the civilian jobs you are interested in, and the app uses AI to write a resume
+            choose the civilian careers you are interested in, and the app uses AI to write a resume
             tailored to each one, using only what you entered. It also gives you example interview
             answers and a neutral comparison of how your experience fits a job. STAR stands for
             Situation, Task, Action, Result, a common way to answer interview questions.
@@ -89,7 +89,7 @@ export default function About() {
             Military experience is hard to explain to a civilian hiring manager. Job codes,
             ranks, and acronyms do not mean much outside the service, and many veterans do not
             realize how much of what they did applies to civilian work. STAR Civilian
-            translates your experience into civilian language, shows which jobs it connects to,
+            translates your experience into civilian language, shows which careers it connects to,
             and helps you prepare to talk about it.
           </p>
         </section>
@@ -117,6 +117,12 @@ export default function About() {
               <strong>Include things that don't seem important.</strong> Training someone, covering a
               shift, fixing a process, or running a small project can matter to a civilian employer
               even if it was just part of the job.
+            </li>
+            <li>
+              <strong>Split your military career into separate positions.</strong> If your
+              responsibilities or level changed, add each one as its own position. An E-2 medic and an
+              E-7 NCOIC do very different work. Separate entries show how you grew and keep each
+              accomplishment with the role where it happened.
             </li>
             <li>
               <strong>The AI only uses what you wrote.</strong> It is told not to invent anything, but
