@@ -13,7 +13,7 @@
 //   GET    /api/jobs/target-jobs/           -> the target jobs picked on the Target jobs page
 
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import { apiFetch } from "../api";
@@ -68,6 +68,16 @@ function fromDraft(d) {
 }
 
 const EMPTY_JOB = { title: "", organization: "", dates: "", bullets: "" };
+
+// The veteran can show their newest positions in full and the older ones as one line each
+// ("Previous experience"). fullCount = how many newest positions keep their bullets; null = all.
+// The veteran picks this in the "Resume options" box.
+// Positions are newest first. This only changes the preview and the PDF, never the saved resume.
+function splitJobs(content, fullCount) {
+  const jobs = content.experience;
+  if (!fullCount || fullCount >= jobs.length) return { full: jobs, older: [] };
+  return { full: jobs.slice(0, fullCount), older: jobs.slice(fullCount) };
+}
 
 // Links show as short titles instead of long URLs
 function profileLinks(p) {
@@ -127,7 +137,8 @@ const WORKING_STEPS = [
 ];
 
 /* ---------- finished preview (what the resume will look like) ---------- */
-function ResumePreview({ profile, content }) {
+function ResumePreview({ profile, content, fullCount, showSummary = true, showSkills = true }) {
+  const { full, older } = splitJobs(content, fullCount);
   const name = [profile?.first_name, profile?.last_name].filter(Boolean).join(" ");
   return (
     <article className="rs-preview" aria-label="Resume preview">
@@ -135,9 +146,13 @@ function ResumePreview({ profile, content }) {
         <h2 className="rs-preview__name">{name || "Your name"}</h2>
         <ContactLine profile={profile} className="rs-preview__contact" />
       </div>
-      <h3>Summary</h3>
-      <p>{withHighlights(content.summary)}</p>
-      {content.skills.length > 0 && (
+      {showSummary && (
+        <>
+          <h3>Summary</h3>
+          <p>{withHighlights(content.summary)}</p>
+        </>
+      )}
+      {showSkills && content.skills.length > 0 && (
         <>
           <h3>Skills</h3>
           <p>{content.skills.join(" · ")}</p>
@@ -146,7 +161,7 @@ function ResumePreview({ profile, content }) {
       {content.experience.length > 0 && (
         <>
           <h3>Experience</h3>
-          {content.experience.map((j, i) => (
+          {full.map((j, i) => (
             <div key={i} className="rs-preview__job">
               <div className="rs-preview__job-head">
                 <strong>{j.title}</strong>
@@ -160,6 +175,20 @@ function ResumePreview({ profile, content }) {
               </ul>
             </div>
           ))}
+          {older.length > 0 && (
+            <>
+              <h3>Previous experience</h3>
+              {older.map((j, i) => (
+                <div key={i} className="rs-preview__job-head">
+                  <div>
+                    <strong>{j.title}</strong>
+                    {j.organization ? `, ${j.organization}` : ""}
+                  </div>
+                  <span>{j.dates}</span>
+                </div>
+              ))}
+            </>
+          )}
         </>
       )}
       {content.education.length > 0 && (
@@ -179,7 +208,8 @@ function ResumePreview({ profile, content }) {
 }
 
 /* ---------- printable version (only shows when printing) ---------- */
-function PrintableResume({ profile, content }) {
+function PrintableResume({ profile, content, fullCount, showSummary = true, showSkills = true }) {
+  const { full, older } = splitJobs(content, fullCount);
   const name = [profile?.first_name, profile?.last_name].filter(Boolean).join(" ");
   return (
     <div className="rs-print">
@@ -196,9 +226,13 @@ function PrintableResume({ profile, content }) {
             <td className="rs-print__body">
               <h1>{name}</h1>
               <ContactLine profile={profile} className="rs-print__contact" />
-              <h2>Summary</h2>
-              <p>{content.summary}</p>
-              {content.skills.length > 0 && (
+              {showSummary && (
+                <>
+                  <h2>Summary</h2>
+                  <p>{content.summary}</p>
+                </>
+              )}
+              {showSkills && content.skills.length > 0 && (
                 <>
                   <h2>Skills</h2>
                   <p>{content.skills.join(" · ")}</p>
@@ -207,7 +241,7 @@ function PrintableResume({ profile, content }) {
               {content.experience.length > 0 && (
                 <>
                   <h2>Experience</h2>
-                  {content.experience.map((j, i) => (
+                  {full.map((j, i) => (
                     <div key={i} className="rs-print__job">
                       <div className="rs-print__job-head">
                         <strong>{j.title}</strong>
@@ -221,6 +255,20 @@ function PrintableResume({ profile, content }) {
                       </ul>
                     </div>
                   ))}
+                  {older.length > 0 && (
+                    <>
+                      <h2>Previous experience</h2>
+                      {older.map((j, i) => (
+                        <div key={i} className="rs-print__job-head">
+                          <div>
+                            <strong>{j.title}</strong>
+                            {j.organization ? `, ${j.organization}` : ""}
+                          </div>
+                          <span>{j.dates}</span>
+                        </div>
+                      ))}
+                    </>
+                  )}
                 </>
               )}
               {content.education.length > 0 && (
@@ -267,6 +315,13 @@ export default function ResumePage() {
   // editor
   const [resume, setResume] = useState(null);
   const [draft, setDraft] = useState(null);
+  // Resume options (they only change the preview and the PDF, and reset when the page reloads)
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [showSummary, setShowSummary] = useState(true);
+  const [showSkills, setShowSkills] = useState(true);
+  const optionsRef = useRef(null);
+  const [limitDetail, setLimitDetail] = useState(false); // false = every position in full
+  const [newestCount, setNewestCount] = useState(3);
   const [editing, setEditing] = useState(false); // false = finished preview, true = the form
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -498,6 +553,31 @@ export default function ResumePage() {
   const fullName = [profile?.first_name, profile?.last_name].filter(Boolean).join(" ");
   const genTitle = targets.find((t) => t.code === jobChoice)?.title || customTitle.trim();
   const currentContent = draft ? fromDraft(draft) : null;
+  const jobCount = currentContent ? currentContent.experience.length : 0;
+  const canLimit = jobCount >= 3; // need at least 3 positions for "newest N only"
+  const newestShown = Math.min(newestCount, Math.max(jobCount - 1, 2));
+  const fullCount = canLimit && limitDetail ? newestShown : null; // null = every position in full
+  useEffect(() => {
+    if (!optionsOpen) return undefined;
+    const onDown = (e) => {
+      if (optionsRef.current && !optionsRef.current.contains(e.target)) setOptionsOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOptionsOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [optionsOpen]);
+  const changedCount = (showSummary ? 0 : 1) + (showSkills ? 0 : 1) + (fullCount ? 1 : 0);
+  const resetOptions = () => {
+    setShowSummary(true);
+    setShowSkills(true);
+    setLimitDetail(false);
+  };
   const tipPlaceholders = currentContent ? hasPlaceholders(currentContent) : false;
   const showTips = !!draft;
 
@@ -526,13 +606,89 @@ export default function ResumePage() {
         {/* ---------- saved resumes: pick one ---------- */}
         {resumes.length > 0 && (
           <div className="rs-picker">
-            <div className="field rs-picker__field">
-              <label htmlFor="rs-pick">Your saved resumes</label>
-              <select id="rs-pick" value={openId || ""} onChange={(e) => selectResume(e.target.value)}>
-                {resumes.map((r) => (
-                  <option key={r.id} value={r.id}>{resumeLabel(r)}</option>
-                ))}
-              </select>
+            <div className="rs-picker__row">
+              <div className="field rs-picker__field">
+                <label htmlFor="rs-pick">Your saved resumes</label>
+                <select id="rs-pick" value={openId || ""} onChange={(e) => selectResume(e.target.value)}>
+                  {resumes.map((r) => (
+                    <option key={r.id} value={r.id}>{resumeLabel(r)}</option>
+                  ))}
+                </select>
+              </div>
+
+              {showing && !editing && (
+                <div className="rs-options" ref={optionsRef}>
+                  <button
+                    type="button"
+                    className="btn btn-outline rs-options__btn"
+                    aria-expanded={optionsOpen}
+                    aria-controls="rs-options-panel"
+                    onClick={() => setOptionsOpen(!optionsOpen)}
+                  >
+                    Resume options
+                    {changedCount > 0 && <span className="rs-options__badge">{changedCount}</span>}
+                  </button>
+
+                  {optionsOpen && (
+                    <div className="rs-options__panel" id="rs-options-panel" role="group" aria-label="Resume options">
+                      <label className="rs-options__row">
+                        <span>
+                          Summary
+                          <span className="muted rs-options__hint">A short intro at the top</span>
+                        </span>
+                        <input type="checkbox" checked={showSummary} onChange={(e) => setShowSummary(e.target.checked)} />
+                      </label>
+
+                      {currentContent.skills.length > 0 && (
+                        <label className="rs-options__row">
+                          <span>
+                            Skills
+                            <span className="muted rs-options__hint">Your skills list below the contact line</span>
+                          </span>
+                          <input type="checkbox" checked={showSkills} onChange={(e) => setShowSkills(e.target.checked)} />
+                        </label>
+                      )}
+
+                      {canLimit && (
+                        <fieldset className="rs-options__group">
+                          <legend>Job details</legend>
+                          <label className="rs-options__choice">
+                            <input type="radio" name="rs-detail" checked={!limitDetail} onChange={() => setLimitDetail(false)} />
+                            Every job in full
+                          </label>
+                          <label className="rs-options__choice">
+                            <input type="radio" name="rs-detail" checked={limitDetail} onChange={() => setLimitDetail(true)} />
+                            Newest
+                            <select
+                              aria-label="Number of newest jobs to show in full"
+                              value={newestShown}
+                              onChange={(e) => {
+                                setNewestCount(Number(e.target.value));
+                                setLimitDetail(true);
+                              }}
+                            >
+                              {Array.from({ length: Math.max(jobCount - 2, 1) }, (_, k) => k + 2).map((n) => (
+                                <option key={n} value={n}>{n}</option>
+                              ))}
+                            </select>
+                            in full
+                          </label>
+                          <span className="muted rs-options__hint rs-options__hint--indent">
+                            Older jobs become one line each under "Previous experience".
+                          </span>
+                        </fieldset>
+                      )}
+
+                      <div className="rs-options__foot">
+                        <span className="muted">Preview and PDF only. Your saved resume stays the same.</span>
+                        <button type="button" className="rs-linkbtn" onClick={resetOptions}>
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -614,7 +770,7 @@ export default function ResumePage() {
                       </div>
                     ) : (
                       <>
-                        <ResumePreview profile={profile} content={currentContent} />
+                        <ResumePreview profile={profile} content={currentContent} fullCount={fullCount} showSummary={showSummary} showSkills={showSkills} />
                       </>
                     )}
                   </div>
@@ -704,7 +860,7 @@ export default function ResumePage() {
                   )}
                 </div>
 
-                <PrintableResume profile={profile} content={fromDraft(draft)} />
+                <PrintableResume profile={profile} content={fromDraft(draft)} fullCount={fullCount} showSummary={showSummary} showSkills={showSkills} />
               </>
             )}
           </section>
