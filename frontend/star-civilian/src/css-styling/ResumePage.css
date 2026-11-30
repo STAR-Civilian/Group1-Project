@@ -266,6 +266,9 @@
     justify-content: space-between;
     gap: 12px;
   }
+    .rs-print__job-head span {
+    white-space: nowrap;
+  }
 }
 
 /* links in the resume header */
